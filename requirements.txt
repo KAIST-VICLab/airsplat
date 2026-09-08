@@ -1,5 +1,6 @@
-# PyTorch: install a CUDA build first, e.g. for CUDA 12.8 (Hopper/Blackwell):
-#   pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+# PyTorch: install a CUDA build first.
+#   reference (CUDA 12.1, A100):        pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+#   Hopper/Blackwell (CUDA 12.8, B200): pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 torch>=2.5
 torchvision
 pytorch-lightning==2.4.0

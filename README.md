@@ -38,14 +38,16 @@ This repository contains the **inference and evaluation code** for AirSplat on t
 
 ## Installation
 
-Tested with Python 3.11 and PyTorch 2.8 (CUDA 12.8) on NVIDIA B200; model construction and checkpoint loading were also checked with PyTorch 2.5 (CUDA 12.1). A CUDA toolkit with `nvcc` is required to build the `gsplat` rasteriser.
+Reference environment (the one the released checkpoint was evaluated with): **Python 3.11, PyTorch 2.5.1 + torchvision 0.20.1 (CUDA 12.1), NVIDIA A100 40 GB**. The `requirements.txt` install path was additionally validated on NVIDIA B200 with PyTorch 2.8.0 (CUDA 12.8). A CUDA toolkit with `nvcc` is required to build the `gsplat` rasteriser.
 
 ```bash
 conda create -n airsplat python=3.11 -y
 conda activate airsplat
 
-# 1. PyTorch — pick the wheel matching your CUDA driver, e.g. CUDA 12.8:
-pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
+# 1. PyTorch — reference environment (CUDA 12.1, used for the released results):
+pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+#    Newer GPUs (Hopper/Blackwell, e.g. B200) need a CUDA 12.8 build instead:
+#    pip install torch==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cu128
 
 # 2. Everything else (includes gsplat, which compiles CUDA kernels, and the
 #    vendored Depth Anything 3 model code as an editable package)
@@ -56,7 +58,7 @@ pip install -r requirements.txt
 > **First run compiles CUDA kernels.** `gsplat` builds its rasteriser with `nvcc` the first time it is imported (about a minute on a modern CPU; cached under `$TORCH_EXTENSIONS_DIR`, default `~/.cache/torch_extensions`). Two recommendations: give each environment its own cache, e.g. `export TORCH_EXTENSIONS_DIR=$CONDA_PREFIX/torch_extensions`, and run one evaluation on its own before launching several in parallel — concurrent first-time builds can leave a broken `gsplat_cuda.so` (`file too short` / `undefined symbol` on import); delete that cache directory and rerun if it happens.
 
 Optional extras, not needed for evaluation:
-- [`xformers`](https://github.com/facebookresearch/xformers) — faster SwiGLU/attention in the DA3 backbone; the code falls back automatically when it is absent.
+- [`xformers`](https://github.com/facebookresearch/xformers) — faster SwiGLU/attention in the DA3 backbone; the code falls back automatically when it is absent (the reference run had xformers 0.0.29 installed).
 - [`diff-gaussian-rasterization`](https://github.com/dcharatan/diff-gaussian-rasterization-modified) — only used by the orthographic projection preview (`render_projections`).
 
 ## Datasets
