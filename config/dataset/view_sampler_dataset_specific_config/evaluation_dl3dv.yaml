@@ -1,0 +1,5 @@
+# @package _global_
+
+dataset:
+  view_sampler:
+    index_path: assets/dl3dv_evaluation/dl3dv_ctx_24v_tgt_8v.json

@@ -1,0 +1,101 @@
+defaults:
+  - dataset: dl3dv
+  - optional dataset/view_sampler_dataset_specific_config: ${dataset/view_sampler}_${dataset}
+  - model/encoder: da3splat
+  - model/decoder: splatting_cuda
+  - loss: [mse, lpips]
+
+wandb:
+  project: airsplat
+  entity: null
+  name: airsplat
+  mode: disabled
+  id: null
+
+mode: test
+
+dataset:
+  overfit_to_scene: null
+
+data_loader:
+  train:
+    num_workers: 10
+    persistent_workers: true
+    batch_size: 1
+    seed: 1234
+    dynamic_batch: false
+    dynamic_context_counts: []
+    dynamic_target_counts: []
+    dynamic_view_budget: 0
+  test:
+    num_workers: 4
+    persistent_workers: false
+    batch_size: 1
+    seed: 2345
+  val:
+    num_workers: 1
+    persistent_workers: true
+    batch_size: 1
+    seed: 3456
+
+optimizer:
+  lr: 2.e-4
+  lr_monodepth: 1.e-5
+  warm_up_steps: 2000
+  weight_decay: 0.01
+
+checkpointing:
+  load: null
+  pretrained_model: null
+  no_strict_load: false
+
+train:
+  depth_mode: null
+  extended_visualization: false
+  print_log_every_n_steps: 1
+  eval_model_every_n_val: 0
+  eval_data_length: 999999
+  eval_deterministic: false
+  eval_time_skip_steps: 3
+  eval_save_model: false
+  l1_loss: false
+  intermediate_loss_weight: 0.9
+  no_viz_video: true
+  viz_depth: false
+  forward_depth_only: false
+  train_ignore_large_loss: 0.
+  no_log_projections: false
+  distill: false
+
+test:
+  output_path: outputs/test
+  compute_scores: true
+  eval_time_skip_steps: 0
+  save_image: false
+  save_video: false
+  save_gt_image: false
+  save_input_images: false
+  save_gaussian: false
+  save_depth: false
+  save_depth_npy: false
+  save_depth_concat_img: false
+  render_chunk_size: null
+  stablize_camera: false
+  stab_camera_kernel: 50
+  align_pose: true
+  pose_align_steps: 100
+  opt_lr: 0.005
+
+seed: 111123
+
+trainer:
+  max_steps: -1
+  val_check_interval: 0.25
+  gradient_clip_val: 0.5
+  num_sanity_val_steps: 0
+  accumulate_grad_batches: 1
+  num_nodes: 1
+
+output_dir: null
+
+use_plugins: false

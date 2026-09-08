@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "depth-anything-3"
+version = "0.1.0"
+description = "Depth Anything 3 model code (pruned vendor copy for AirSplat inference)"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "torch>=2",
+    "einops",
+    "numpy<2",
+    "omegaconf",
+    "addict",
+    "evo",
+    "e3nn",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["depth_anything_3*"]
+
+[tool.setuptools.package-data]
+depth_anything_3 = ["configs/*.yaml"]

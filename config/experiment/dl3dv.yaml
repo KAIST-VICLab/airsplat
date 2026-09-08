@@ -1,0 +1,33 @@
+# @package _global_
+
+defaults:
+  - override /dataset: dl3dv
+  - override /model/encoder: da3splat
+  - override /loss: [mse, lpips]
+  - override /dataset/view_sampler: boundedv2_360
+
+wandb:
+  name: dl3dv
+  tags: [dl3dv, 270x480]
+
+data_loader:
+  train:
+    batch_size: 1
+
+loss:
+  lpips:
+    apply_after_step: 0
+    weight: 0.05
+
+dataset:
+  near: 1.
+  far: 200.
+  baseline_scale_bounds: false
+  make_baseline_1: false
+  min_views: 0
+  max_views: 0
+  view_group: []
+  highres: false
+
+test:
+  eval_time_skip_steps: 0
